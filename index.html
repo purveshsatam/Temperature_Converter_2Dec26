@@ -1,0 +1,67 @@
+<html>
+	<head>
+		<title> Temperature Converter App </title>
+		<style>
+			*{
+				text-align:center;
+				font-size:40px;
+			}
+			body {
+				background-color:linen;
+			}
+			h1{
+				padding:2%;
+			}
+		</style>
+	</head>
+	<body>
+		<h1> Temperature Converter App </h1>
+		<form onsubmit="find()">
+			<input type="number"
+				step="0.01"
+				placeholder="Enter Temperature"
+				id="temp"
+			/>
+			<br/><br/>
+			<input type="submit"
+				value="Cel to Fah" />
+			<input type="submit"
+				value="Fah to Cel" />
+		</form>
+		<h2 id="msg"> </h2>
+	<script>
+		function find() {
+			event.preventDefault();
+			let temp=document.getElementById("temp");
+			let msg=document.getElementById("msg");
+			let action=document.activeElement.value;
+			
+			if (temp.value==="") {
+				alert("temperature should not empty");
+				temp.focus();
+				msg.textContent="";
+				return;
+			}
+
+			t=parseFloat(temp.value);
+			let ans=0.0;
+			if (action==="Cel to Fah") {
+				ans=(t*1.8)+32;
+			}
+			else if (action==="Fah to Cel") {
+				ans=(t-32)/1.8;
+			}	
+			msg.textContent=t+" "+action+" = "+ans.toFixed(2);
+		}
+	</script>
+	</body>
+</html>
+
+
+
+
+
+
+
+
+
